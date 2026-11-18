@@ -1,0 +1,13 @@
+{
+  "name": "jenner-studio",
+  "description": "Lets Claude operate Jenner Studio for you through Studio's HTTP API: flows, programs, tasks, runs, results and apps.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jenner Analytics",
+    "url": "https://jenneranalytics.com"
+  },
+  "homepage": "https://jenneranalytics.com",
+  "repository": "https://github.com/JennerAnalytics/claude-plugins",
+  "license": "MIT",
+  "keywords": ["jenner", "jenner-studio", "sas", "analytics"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "jenner",
+  "description": "Claude Code plugins from Jenner Analytics",
+  "owner": {
+    "name": "Jenner Analytics",
+    "url": "https://jenneranalytics.com"
+  },
+  "plugins": [
+    {
+      "name": "jenner-studio",
+      "source": "./plugins/jenner-studio",
+      "description": "Lets Claude operate Jenner Studio for you through Studio's HTTP API: flows, programs, tasks, runs, results and apps.",
+      "category": "data",
+      "tags": ["jenner", "sas", "analytics", "studio"]
+    }
+  ]
+}
