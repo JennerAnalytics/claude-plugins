@@ -46,7 +46,12 @@ options fmterr;                    /* a missing format is an error, not a silent
 - Avoid implicit type conversion: use PUT to turn numbers into text and INPUT to turn text
   into numbers. A "values have been converted" NOTE in the log is a bug.
 
-## PROC SQL
+## PROC SQL and PROC FSQL
+
+For new SQL that does not have to run in SAS, prefer PROC FSQL (Apache DataFusion SQL;
+see "SQL: PROC SQL or PROC FSQL" in SKILL.md and
+https://docs.jenneranalytics.com/language/proc-fsql/). These rules apply to both, except
+`into :name`, which is PROC SQL only.
 
 - Name columns from each table with an alias (`a.id`, `b.amount`).
 - Say how you intend joins to match (`inner join`, `left join`) instead of comma joins

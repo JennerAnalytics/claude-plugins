@@ -3,15 +3,15 @@
 Generated from `jenner studio procs` by `scripts/update-procs.py` in the plugin
 repository. Run `jenner studio procs` to see the list for the installed version.
 
-367 procedures. All of them accept their SAS syntax. A step that uses
-an option Jenner does not support stops with an ERROR naming it.
+367 procedures. All but those marked `stub` accept their SAS syntax. A
+step that uses an option Jenner does not support stops with an ERROR naming it.
 
 ## Procedures with known limits
 
 | Procedure | Status | Limits |
 |---|---|---|
 | CANCORR | partial | the SMC R-square confidence interval and the regression statistics in OUTSTAT= are not computed |
-| FEDSQL | stub | only partly implemented |
+| FEDSQL | stub | not available in this release; use PROC FSQL, which runs one query over several sources |
 | HPNLMOD | partial | only the RESIDUAL (least squares) distribution is fitted |
 | HPQUANTSELECT | partial | effect selection supports SELECT=SBC, AIC, AICC and SL (TEST=WALD); other criteria and SELECTION options are not implemented |
 | LATTICE | partial | the COVARIANCE option's sums of products are not computed |

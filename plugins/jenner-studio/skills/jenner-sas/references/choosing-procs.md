@@ -11,7 +11,9 @@ Every procedure name in backticks on this page is available in Jenner.
 
 | Task | Use | Instead of |
 |---|---|---|
-| Join, filter, aggregate, create tables | `SQL` or the DATA step | many sort-and-merge passes |
+| Join, filter, aggregate, create tables (code that must also run in SAS) | `SQL` or the DATA step | many sort-and-merge passes |
+| SQL in new code where SAS compatibility is not required: window functions, CTEs, large tables | `FSQL` (Apache DataFusion SQL) | `SQL` |
+| One query across several sources (data sets, Parquet/CSV files, databases, cloud storage) | `FSQL` | `FEDSQL` (not available in Jenner) |
 | Read CSV, Excel, JSON files | `IMPORT`, the JSON libname engine, `JSON` to write | hand-written INFILE for simple files |
 | Write files | `EXPORT`, ODS EXCEL | `DLMZEXPORT` unless asked |
 | Manage tables | `DATASETS` (delete, rename, modify, append) | `DELETE`, `COPY` for many members |

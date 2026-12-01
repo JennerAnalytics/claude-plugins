@@ -135,7 +135,7 @@ an unsupported option stops with an ERROR that says so. The list was taken from
 `jenner studio procs`; run that command to see the list for the installed version.
 
 <!-- BEGIN GENERATED PROC LIST (scripts/update-procs.py) -->
-367 procedures:
+366 procedures:
 
 ACCEPTSAMP, ACECLUS, ADAPTIVEREG, AGGREGATION, AI, ANOM, ANOVA, APPEND, ARIMA, ASSESS,
 ASSESSBIAS, ASSIGN, ASTORE, AUTOREG, BCHOICE, BGLIMM, BNET, BOM, BOXPLOT, CALIS, CANCORR,
@@ -145,16 +145,16 @@ COMPUTAB, CONTENTS, COPULA, COPY, CORR, CORRESP, COUNTREG, CPANEL, CPM, CPORT, C
 CSPADE, CSPATIALREG, CSSM, CUSUM, DATASETS, DATEKEYS, DEEPCAUSAL, DEEPPRICE, DELETE,
 DISCRIM, DISTANCE, DLMZEXPORT, DLMZSCORE, DLMZTRAIN, DQMATCH, DQSCHEME, DTABLEVIZ, DTREE,
 DYNAMICLINEAR, DYNBNET, ECM, ENTROPY, ESM, EVIVIZ, EXPAND, EXPLODE, EXPORT, FACTEX,
-FACTMAC, FACTOR, FASTCLUS, FASTKNN, FCMP, FEDSQL, FINPRICE, FISHBONE, FISM, FITTEDQNET,
-FMM, FORECAST, FOREST, FORMAT, FPCA, FPCASCORE, FREQ, FRONTIER, FSQL, G3D, G3GRID, GA,
-GAM, GAMPL, GANNO, GANTT, GATEWAY, GBARLINE, GCHART, GCONTOUR, GEE, GENMOD, GENSELECT,
-GEOCODE, GINSIDE, GLIMMIX, GLM, GLMMOD, GLMPOWER, GLMSELECT, GMAP, GMM, GPCLASS, GPLOT,
-GPREG, GPROJECT, GQL, GRADAR, GRADBOOST, GREDUCE, GREMOVE, GREPLAY, GSLIDE, GTILE,
-GVARCLUS, HADOOP, HMM, HP4SCORE, HPCANDISC, HPCDM, HPCLUS, HPCOPULA, HPCOUNTREG, HPEXPORT,
-HPFMM, HPFOREST, HPGENSELECT, HPLMIXED, HPLOGISTIC, HPMIXED, HPNEURAL, HPNLMOD, HPPANEL,
-HPPLS, HPPRINCOMP, HPQLIM, HPQUANTSELECT, HPREG, HPRISK, HPSAMPLE, HPSEVERITY, HPSPLIT,
-HPSVM, HTTP, ICA, ICLIFETEST, ICPHREG, IML, IMPORT, INBREED, INTPOINT, IRT, ISHIKAWA,
-JSON, KCLUS, KDE, KPCA, KRIGE2D, LATTICE, LIFEREG, LIFETEST, LIGHTGRADBOOST, LIME, LINKS,
+FACTMAC, FACTOR, FASTCLUS, FASTKNN, FCMP, FINPRICE, FISHBONE, FISM, FITTEDQNET, FMM,
+FORECAST, FOREST, FORMAT, FPCA, FPCASCORE, FREQ, FRONTIER, FSQL, G3D, G3GRID, GA, GAM,
+GAMPL, GANNO, GANTT, GATEWAY, GBARLINE, GCHART, GCONTOUR, GEE, GENMOD, GENSELECT, GEOCODE,
+GINSIDE, GLIMMIX, GLM, GLMMOD, GLMPOWER, GLMSELECT, GMAP, GMM, GPCLASS, GPLOT, GPREG,
+GPROJECT, GQL, GRADAR, GRADBOOST, GREDUCE, GREMOVE, GREPLAY, GSLIDE, GTILE, GVARCLUS,
+HADOOP, HMM, HP4SCORE, HPCANDISC, HPCDM, HPCLUS, HPCOPULA, HPCOUNTREG, HPEXPORT, HPFMM,
+HPFOREST, HPGENSELECT, HPLMIXED, HPLOGISTIC, HPMIXED, HPNEURAL, HPNLMOD, HPPANEL, HPPLS,
+HPPRINCOMP, HPQLIM, HPQUANTSELECT, HPREG, HPRISK, HPSAMPLE, HPSEVERITY, HPSPLIT, HPSVM,
+HTTP, ICA, ICLIFETEST, ICPHREG, IML, IMPORT, INBREED, INTPOINT, IRT, ISHIKAWA, JSON,
+KCLUS, KDE, KPCA, KRIGE2D, LATTICE, LIFEREG, LIFETEST, LIGHTGRADBOOST, LIME, LINKS,
 LOADIMAGES, LOAN, LOESS, LOGISTIC, LOGSELECT, LP, MACONTROL, MAPIMPORT, MAPVIZ, MATCHA,
 MBANALYSIS, MBC, MCMC, MDS, MEANS, MI, MIANALYZE, MIXED, MKTATTRIBUTION, MODECLUS, MODEL,
 MTLEARN, MULTTEST, MVPDIAGNOSE, MVPMODEL, MVPMONITOR, MWPCA, NESTED, NETDRAW, NETFLOW,
@@ -175,14 +175,55 @@ TIMEID, TIMEPLOT, TIMESERIES, TMSCORE, TPSPLINE, TRANS, TRANSPOSE, TRANSREG, TRA
 TREE, TREESPLIT, TREEVIZ, TSCSREG, TSINFO, TSMODEL, TSNE, TTEST, UCM, UNIVARIATE, VARCLUS,
 VARCOMP, VARIOGRAM, VARMAX, VARREDUCE, X11, X12, X13, XSL
 
-With limits (see `references/procs.md`): CANCORR, FEDSQL, HPNLMOD, HPQUANTSELECT, LATTICE,
+With limits (see `references/procs.md`): CANCORR, HPNLMOD, HPQUANTSELECT, LATTICE,
 RMSTREG, S3, SURVEYIMPUTE, TIMEDATA.
+
+Not available in this release (see `references/procs.md`): FEDSQL.
 <!-- END GENERATED PROC LIST -->
 
 Procedures from SAS Viya (for example REGSELECT, LOGSELECT, GENSELECT, TREESPLIT,
 GRADBOOST, FOREST, PCA, KCLUS) run on ordinary SAS data sets here. They need no CAS
 session, so you can point `data=` at a WORK or LIBNAME table. PROC PYTHON and PROC R run
 code in the user's own Python or R from a SAS program.
+
+## SQL: PROC SQL or PROC FSQL
+
+Jenner has two SQL procedures. Both read the same data sets, files and databases.
+
+- **PROC SQL** runs SAS SQL with SAS rules (SAS missing values, SAS functions and
+  formats, data set options in FROM, remerged summary statistics). Use it when the code
+  must also run in SAS, when it relies on SAS rules, or when you change an existing program
+  that uses it.
+- **PROC FSQL** is Jenner's own SQL procedure. It runs the SQL dialect of Apache
+  DataFusion, with standard SQL rules (NULL rather than SAS missing values), common table
+  expressions, window functions, and EXPLAIN. One query can join Jenner data sets, Parquet,
+  CSV and Avro files, database tables and cloud storage (`s3://`, `gs://`, `azure://`).
+  Use it for new SQL when backward compatibility with SAS is not required. It improves on
+  PROC SQL for cross-source joins, large database tables and modern analytical SQL.
+- **PROC FEDSQL** is not available in Jenner. Use PROC FSQL instead: it does the same job,
+  one query over several sources, and more.
+
+```sas
+proc fsql;
+    create table work.top2 as
+    with ranked as (
+        select sex, name, weight,
+               rank() over (partition by sex order by weight desc) as r
+        from sashelp.class
+    )
+    select sex, name, weight from ranked where r <= 2;
+quit;
+```
+
+FSQL uses DataFusion's functions and types, not SAS's, so SAS functions such as PUT,
+INPUT and INTCK are not available in it, and comparisons with NULL follow SQL rules. Read
+these pages before you write FSQL or move a query from PROC SQL to PROC FSQL:
+
+- PROC FSQL reference: https://docs.jenneranalytics.com/language/proc-fsql/
+- PROC SQL compared with PROC FSQL, and the changes needed to move a query:
+  https://docs.jenneranalytics.com/data-access/sql-vs-fsql/
+
+If the user's organization requires SAS-compatible code, use PROC SQL.
 
 ## Also supported
 

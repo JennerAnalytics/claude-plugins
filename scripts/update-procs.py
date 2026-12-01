@@ -24,6 +24,9 @@ PROCS_MD = SKILL_DIR / "references" / "procs.md"
 CHOOSING = SKILL_DIR / "references" / "choosing-procs.md"
 BEGIN = "<!-- BEGIN GENERATED PROC LIST (scripts/update-procs.py) -->"
 END = "<!-- END GENERATED PROC LIST -->"
+STUB_REASONS = {
+    "FEDSQL": "not available in this release; use PROC FSQL, which runs one query over several sources",
+}
 
 
 def load_procs(jenner: str) -> list[dict]:
@@ -37,14 +40,25 @@ def load_procs(jenner: str) -> list[dict]:
 
 
 def skill_block(procs: list[dict]) -> str:
-    names = ", ".join(p["name"] for p in procs)
-    limited = [p["name"] for p in procs if p["status"] != "implemented"]
-    lines = [BEGIN, f"{len(procs)} procedures:", ""]
+    usable = [p for p in procs if p["status"] != "stub"]
+    names = ", ".join(p["name"] for p in usable)
+    limited = [p["name"] for p in usable if p["status"] != "implemented"]
+    stubs = [p["name"] for p in procs if p["status"] == "stub"]
+    lines = [BEGIN, f"{len(usable)} procedures:", ""]
     lines += textwrap.wrap(names, width=90, break_on_hyphens=False)
     if limited:
         lines += [""]
         lines += textwrap.wrap(
             "With limits (see `references/procs.md`): " + ", ".join(limited) + ".",
+            width=90,
+            break_on_hyphens=False,
+        )
+    if stubs:
+        lines += [""]
+        lines += textwrap.wrap(
+            "Not available in this release (see `references/procs.md`): "
+            + ", ".join(stubs)
+            + ".",
             width=90,
             break_on_hyphens=False,
         )
@@ -60,8 +74,8 @@ def procs_page(procs: list[dict]) -> str:
         "Generated from `jenner studio procs` by `scripts/update-procs.py` in the plugin",
         "repository. Run `jenner studio procs` to see the list for the installed version.",
         "",
-        f"{len(procs)} procedures. All of them accept their SAS syntax. A step that uses",
-        "an option Jenner does not support stops with an ERROR naming it.",
+        f"{len(procs)} procedures. All but those marked `stub` accept their SAS syntax. A",
+        "step that uses an option Jenner does not support stops with an ERROR naming it.",
         "",
         "## Procedures with known limits",
         "",
@@ -69,7 +83,11 @@ def procs_page(procs: list[dict]) -> str:
         "|---|---|---|",
     ]
     for p in limited:
-        reason = (p.get("reason") or "only partly implemented").replace("|", "/").replace("\n", " ")
+        default = STUB_REASONS.get(
+            p["name"],
+            "not available in this release" if p["status"] == "stub" else "only partly implemented",
+        )
+        reason = (p.get("reason") or default).replace("|", "/").replace("\n", " ")
         out.append(f"| {p['name']} | {p['status']} | {reason} |")
     out += ["", "## All procedures", ""]
     out += [f"- {p['name']}" for p in procs]
