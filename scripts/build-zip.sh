@@ -3,10 +3,12 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 skill_parent="$root/plugins/jenner-studio/skills"
-out="$root/dist/jenner-studio-api.zip"
 
 mkdir -p "$root/dist"
-rm -f "$out"
 cd "$skill_parent"
-zip -r -X -q "$out" jenner-studio-api -x '*.DS_Store'
-echo "$out"
+for skill in jenner-studio-api jenner-sas; do
+    out="$root/dist/$skill.zip"
+    rm -f "$out"
+    zip -r -X -q "$out" "$skill" -x '*.DS_Store'
+    echo "$out"
+done

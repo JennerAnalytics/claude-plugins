@@ -1,7 +1,7 @@
 {
   "name": "jenner-studio",
-  "description": "Lets Claude operate Jenner Studio for you through Studio's HTTP API: flows, programs, tasks, runs, results and apps.",
-  "version": "0.1.0",
+  "description": "Lets Claude write, test, run and present SAS-language programs on Jenner, and operate Jenner Studio for you through its HTTP API: flows, programs, tasks, runs, results and apps.",
+  "version": "0.2.0",
   "author": {
     "name": "Jenner Analytics",
     "url": "https://jenneranalytics.com"
