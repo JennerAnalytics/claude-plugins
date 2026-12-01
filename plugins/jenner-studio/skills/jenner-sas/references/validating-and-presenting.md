@@ -6,7 +6,7 @@ Run with `scripts/run.sh program.sas out/` (or read `/api/results?item=<id>` in 
 
 A run is clean only when all of these hold:
 
-- The exit code is 0 (2 means at least one ERROR).
+- The exit code is 0 (1 means at least one WARNING, 2 at least one ERROR).
 - There are no ERROR lines.
 - There are no WARNING lines, or each one is understood and written down as acceptable.
 - None of these NOTEs appear, because each one usually means a bug:
@@ -24,6 +24,26 @@ A run is clean only when all of these hold:
   not-positive-definite matrices, quasi-separation, or estimates at a boundary.
 
 Fix the cause, run again, and repeat until the log is clean.
+
+A WARNING that an ODS OUTPUT table "was not created" means the table name is wrong. Run
+the step once with `ods trace on;` and use the name the log shows. Don't guess table names.
+
+### Small data and separation
+
+When a logistic or other categorical model reports complete or quasi-complete separation,
+or the data are small, the usual maximum likelihood estimates, Wald tests and Wald-based
+selection (SELECTION= in LOGISTIC, LOGSELECT, HPLOGISTIC) are not reliable. Don't report
+them. Instead:
+
+- Fit Firth's penalized likelihood (`model ... / firth clparm=pl clodds=pl;` in LOGISTIC),
+  or exact logistic regression (the EXACT statement) when the data are small enough.
+- Use profile-likelihood confidence intervals and likelihood-ratio tests, not Wald ones.
+- Choose variables with likelihood-ratio tests or subject knowledge, and say how.
+- Tell the user about the separation: which variable separates the outcome, and that
+  effect sizes are unstable.
+
+The same care applies to mixed models that do not converge or hit a boundary, and to any
+model with few events per parameter.
 
 ## 2. Check the results
 

@@ -2,7 +2,7 @@
 # Run one SAS-language program with jenner and summarize its log.
 # Usage: run.sh <program.sas|program.jenner> [out-dir] [extra jenner options...]
 # Writes <out-dir>/<name>.log and <name>.lst (default out-dir: ./out) and exits with
-# jenner's exit code: 0 clean of ERRORs, 2 when a step wrote an ERROR.
+# jenner's exit code: 0 with no ERROR or WARNING, 1 for WARNINGs, 2 for an ERROR.
 set -uo pipefail
 
 if [ $# -lt 1 ]; then

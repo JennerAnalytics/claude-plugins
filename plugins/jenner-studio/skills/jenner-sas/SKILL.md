@@ -62,8 +62,9 @@ jenner --help                                       # every option
 Programs may be named `.sas` or `.jenner`. Both are the same language. Use whichever the
 project already uses, and `.sas` in a new project.
 
-**Exit code:** 0 when the run finished without an ERROR, 2 when any step wrote an ERROR.
-WARNINGs leave the exit code at 0, so always read the log too. `scripts/run.sh` in this
+**Exit code:** 0 for a run with no ERROR or WARNING, 1 when the worst message was a
+WARNING, 2 when any step wrote an ERROR. Exit code 0 does not mean the NOTEs are clean,
+so always read the log too. `scripts/run.sh` in this
 skill runs a program and prints the exit code, the ERROR and WARNING lines, and the log
 NOTEs that usually mean a bug. Use it for every run:
 
@@ -72,7 +73,10 @@ bash <this skill's folder>/scripts/run.sh program.sas [out-dir]
 ```
 
 A procedure Jenner does not have stops with `ERROR: Procedure X not found.`, and an option
-it does not support stops the step with an ERROR naming the option. Neither is silent.
+it does not support should stop the step with an ERROR naming the option. If results look
+wrong with no message at all, Jenner may differ from SAS there. Cut the program down to the
+smallest example that shows the difference, tell the user, work around it if you can, and
+suggest they report it to Jenner support.
 
 Other useful commands: `jenner studio procs` (the procedures of the installed build, as
 JSON, with any limits), `jenner deps` (check the Python and R back ends some procedures
@@ -187,6 +191,12 @@ INFILE/INPUT, FILE/PUT), the macro language (`%macro`, `%let`, `%if`, `%do`, `%s
 `CALL SYMPUTX`, `SYMGET`), SAS functions, formats and informats, LIBNAME and FILENAME,
 ODS (LISTING, HTML, PDF, RTF, EXCEL, OUTPUT, GRAPHICS, TRACE), and the SASHELP sample data
 sets (CLASS, CARS, HEART, AIR, and the others).
+
+Some SASHELP tables in Jenner are smaller synthetic versions of the SAS ones. HEART, for
+example, has 50 made-up rows, not the 5,209 rows of the real Framingham data. Run PROC
+CONTENTS (look at the label and the number of observations) before you analyze one, and
+never present results from synthetic sample data as real findings. Use the user's own data
+for real work.
 
 ## References in this skill
 

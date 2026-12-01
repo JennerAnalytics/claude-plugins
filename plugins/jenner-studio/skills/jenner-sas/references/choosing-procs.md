@@ -44,7 +44,7 @@ draw their standard plots themselves (`plots=` options).
 | Linear models, ANOVA, ANCOVA | `GLM`, or `MIXED` when there are random effects | `ANOVA` (balanced data only) |
 | Regression diagnostics for OLS | `REG` | |
 | Variable selection (linear) | `GLMSELECT` (LASSO, elastic net, stepwise with SBC or validation) or `REGSELECT` | `REG` SELECTION=STEPWISE |
-| Logistic regression | `LOGISTIC`; `LOGSELECT` or `HPLOGISTIC` for selection on many effects | `PROBIT` unless a probit model is asked for, `CATMOD` |
+| Logistic regression | `LOGISTIC` (with FIRTH or EXACT for small data or separation); `LOGSELECT` or `HPLOGISTIC` for selection on many effects in large data | `PROBIT` unless a probit model is asked for, `CATMOD` |
 | Generalized linear models | `GENMOD`; `GENSELECT` or `HPGENSELECT` for selection | |
 | Mixed and multilevel models | `MIXED` (normal), `GLIMMIX` (non-normal) | `VARCOMP`, `NESTED` |
 | Correlated responses, population averaged | `GEE` | `GENMOD` REPEATED for new work |

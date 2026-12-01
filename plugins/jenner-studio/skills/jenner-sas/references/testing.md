@@ -21,6 +21,11 @@ programming, or a QC program for each output), follow it instead.
   two-by-two table worked out by hand; a published textbook example whose answer you know.
 - **Outputs**: the table has the expected columns, rows and types.
 
+Work out each expected answer independently: by hand, from a closed-form formula, from a
+published example, or by a second method. Never copy it from the program's own output,
+because then the test only checks that the program gives the same answer twice. If a test
+and the program disagree, check the expected answer as carefully as the program.
+
 ## Assertion macros
 
 Put these in `tests/assert.sas` (or the project's own test helpers) and `%include` it:
@@ -58,7 +63,9 @@ Put these in `tests/assert.sas` (or the project's own test helpers) and `%includ
 %mend;
 ```
 
-`%abort cancel` stops the test program with an ERROR, so the run exits with code 2.
+`%abort cancel` stops the test program with an ERROR, so the run exits with code 2. The
+runner counts a test as failed on any non-zero exit code, so a test that writes a WARNING
+fails too.
 
 ## Writing a test
 
