@@ -9,7 +9,7 @@
     {
       "name": "jenner-studio",
       "source": "./plugins/jenner-studio",
-      "description": "Lets Claude operate Jenner Studio for you through Studio's HTTP API: flows, programs, tasks, runs, results and apps.",
+      "description": "Lets Claude write, test, run and present SAS-language programs on Jenner, and operate Jenner Studio for you through its HTTP API: flows, programs, tasks, runs, results and apps.",
       "category": "data",
       "tags": ["jenner", "sas", "analytics", "studio"]
     }
