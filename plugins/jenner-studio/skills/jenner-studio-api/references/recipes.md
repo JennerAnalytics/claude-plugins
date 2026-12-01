@@ -85,6 +85,40 @@ Watch out for:
   `item.moveTo` accepts `ids`; for the rest (`edit.copy`, `item.delete`, ...) act on one item
   at a time.
 
+## Make a notebook, run it, read its outputs
+
+Notebooks are `.ipynb` files in the project's `notebooks/` folder, opened in JupyterLab
+with the Jenner kernel. There is no command to edit one cell: write the whole notebook and
+send it with `notebook.open`.
+
+```bash
+api '{"command":"project.save","arg":"Hail","agent":"claude"}'   # a never-saved project must be saved first
+NB=$(python3 - <<'PY'
+import json
+cells = [("markdown", "# NEXRAD hail, May 2024"),
+         ("code", "libname hail sasenoaa noaaset=nx3hail range='20240501:20240507';\ndata work.hail; set hail.nx3hail; run;\nlibname hail clear;"),
+         ("code", "proc sgplot data=work.daily; series x=day y=n; run;")]
+nb = {"nbformat": 4, "nbformat_minor": 5,
+      "metadata": {"kernelspec": {"name": "jenner", "display_name": "Jenner", "language": "jenner"}},
+      "cells": [{"cell_type": t, "metadata": {}, "source": s,
+                 **({"outputs": [], "execution_count": None} if t == "code" else {})} for t, s in cells]}
+print(json.dumps(json.dumps(nb)))
+PY
+)
+api "{\"command\":\"notebook.open\",\"params\":{\"name\":\"hail.ipynb\",\"text\":$NB},\"agent\":\"claude\"}"
+# pending while JupyterLab starts: poll notebook.list until notebooks[].status is "ready"
+api '{"command":"notebook.list"}'
+api '{"command":"notebook.runAll","arg":"hail","agent":"claude"}'   # answers when the run starts
+```
+
+`notebook.runAll` does not wait for the cells to finish. Wait, then
+`{"command":"notebook.save","arg":"hail"}` and read the outputs from the file in the
+project folder (`GET /project?name=<project>` returns its files, or read
+`notebooks/hail.ipynb` on disk). Each code cell's `outputs` hold the log as `stream` text and
+tables and graphs as `display_data`. Check every cell's log for ERROR before you report.
+To change a notebook, send it again with `notebook.open` (it is saved as a new name if
+one exists), or edit the file and send `notebook.reload`.
+
 ## Run code with no page
 
 ```bash
