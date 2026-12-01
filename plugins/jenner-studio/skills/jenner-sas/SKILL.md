@@ -225,6 +225,44 @@ these pages before you write FSQL or move a query from PROC SQL to PROC FSQL:
 
 If the user's organization requires SAS-compatible code, use PROC SQL.
 
+## Getting data: LIBNAME engines and connectors
+
+Read data through a LIBNAME, as a SAS program would, not with ad hoc downloads, `curl` or
+a Python script. The data then arrives as SAS tables in one run, and the program can be run
+again by anyone.
+
+- **Databases:** LIBNAME engines for PostgreSQL, MySQL, SQL Server, Oracle, DB2, SQLite,
+  DuckDB, Snowflake, Databricks, BigQuery, Redshift, ClickHouse and ODBC, with SQL
+  pass-through. Keep credentials out of programs.
+- **Files:** CSV, Excel, Parquet and JSON through PROC IMPORT, LIBNAME engines and
+  PROC FSQL.
+- **Public data, built in** (the SAS/ETS-style SASE engines; most need no key):
+
+| Engine | Source |
+|---|---|
+| `sasenoaa` | NOAA severe weather (NEXRAD hail, tornado vortex and storm-cell records) |
+| `sasefred` | FRED economic time series (Federal Reserve Bank of St. Louis) |
+| `sasebls` | U.S. Bureau of Labor Statistics: prices, employment, wages |
+| `sasebea` | U.S. Bureau of Economic Analysis: national and regional accounts |
+| `saseuscb` | U.S. Census Bureau economic indicators |
+| `saseoecd` | OECD statistics |
+| `sasewbgo` | World Bank open data |
+| `saseeod` | EODHD securities market data |
+
+For example, NEXRAD hail signatures for two days:
+
+```sas
+libname hail sasenoaa noaaset=nx3hail range='20240501:20240502';
+data work.hail;
+    set hail.nx3hail;
+run;
+libname hail clear;
+```
+
+Each engine's options, tables and columns are on its page under
+https://docs.jenneranalytics.com/data-access/ (for example `/data-access/noaa/`). Read the
+page before you use an engine for the first time.
+
 ## Also supported
 
 The DATA step (arrays, hash objects, BY-group processing, MERGE, SET, UPDATE, MODIFY,
